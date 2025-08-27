@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombieland</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="start-menu" class="menu">
+        <h1>Zombieland</h1>
+        <p>A rogue-like shooter game</p>
+        <button id="start-button">Start Game</button>
+    </div>
+
+    <div id="game-over-screen" class="menu hidden">
+        <h1>Game Over!</h1>
+        <p>You survived for <span id="score">0</span> waves.</p>
+        <button id="restart-button">Restart</button>
+    </div>
+
+    <div id="game-container" class="hidden">
+        <div id="player"></div>
+        <div id="gun"></div>
+        <div id="game-stats">
+            <span id="player-health">Health: 100</span>
+            <span id="player-money">Money: $0</span>
+        </div>
+        
+        <div id="wave-notification" class="hidden">
+            <h1>Wave 1</h1>
+            <p>Prepare for battle!</p>
+        </div>
+        
+        <div id="shop-container" class="hidden">
+            <h2>Shop</h2>
+            <div class="shop-item">
+                <p>Speed Level: <span id="speed-level">1</span></p>
+                <button id="speed-button" onclick="upgradeSpeed()">Upgrade for $<span id="speed-cost">10</span></button>
+            </div>
+            <div class="shop-item">
+                <p>Damage Level: <span id="damage-level">1</span></p>
+                <button id="damage-button" onclick="upgradeDamage()">Upgrade for $<span id="damage-cost">15</span></button>
+            </div>
+            <div class="shop-item">
+                <p>Fire Rate Level: <span id="fire-rate-level">1</span></p>
+                <button id="fire-rate-button" onclick="upgradeFireRate()">Upgrade for $<span id="fire-rate-cost">20</span></button>
+            </div>
+        </div>
+
+        <div id="weapon-display">Current Weapon: Basic Gun</div>
+        <div id="shop-reminder">Press 'E' to open shop</div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+body {
+    background-color: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    position: relative;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+#game-container {
+    width: 800px;
+    height: 600px;
+    background-color: #333;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #555;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    cursor: crosshair;
+}
+
+#player {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: dodgerblue;
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+#gun {
+    width: 30px;
+    height: 6px;
+    background-color: darkgray;
+    position: absolute;
+    transform-origin: left center;
+}
+
+#gun::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 15px;
+    background-color: darkgray;
+    left: 5px;
+    top: 5px;
+    transform: rotate(60deg);
+    transform-origin: top left;
+}
+
+/* Bullet Styles */
+.bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: yellow;
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.rapid-bullet {
+    width: 5px;
+    height: 5px;
+    background-color: lightgreen;
+}
+
+.sniper-bullet {
+    width: 15px;
+    height: 5px;
+    border-radius: 2px;
+    background-color: cyan;
+}
+
+/* Zombie Styles */
+.zombie {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.zombie-normal {
+    background-color: darkred;
+}
+
+.zombie-speedy {
+    background-color: crimson;
+    width: 20px;
+    height: 20px;
+}
+
+.zombie-buff {
+    background-color: darkslategrey;
+    width: 30px;
+    height: 30px;
+}
+
+/* HUD and Menus */
+.hidden {
+    display: none !important;
+}
+
+.menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 40px;
+    border-radius: 10px;
+    border: 2px solid #555;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.menu h1 {
+    font-size: 4em;
+    margin-bottom: 10px;
+}
+
+.menu p {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.menu button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    background-color: #6a0dad;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.menu button:hover {
+    background-color: #8c2cf2;
+}
+
+#game-stats {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    z-index: 100;
+}
+
+#game-stats span {
+    margin-right: 20px;
+}
+
+#wave-notification {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 150;
+    font-family: Arial, sans-serif;
+}
+
+#shop-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    background-color: #222;
+    color: white;
+    border: 2px solid white;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    z-index: 250;
+}
+
+.shop-item {
+    border-bottom: 1px solid #444;
+    padding: 10px 0;
+}
+
+.shop-item:last-child {
+    border-bottom: none;
+}
+
+.shop-item button {
+    background-color: #444;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.shop-item button:hover {
+    background-color: #555;
+}
+
+.shop-item button.disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    color: #999;
+}
+
+#weapon-display {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    z-index: 100;
+}
+
+#shop-reminder {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    z-index: 100;
+}
